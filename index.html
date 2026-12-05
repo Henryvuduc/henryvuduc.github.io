@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Henry Vu — Kỹ sư Hệ thống &amp; Mạng</title>
+<meta name="description" content="Henry Vu — IT System &amp; Network Engineer. Hạ tầng mạng, firewall, ảo hóa, sao lưu và vận hành IT.">
+<meta property="og:title" content="Henry Vu — IT System &amp; Network Engineer">
+<meta property="og:description" content="System &amp; Network Engineer · CCNA · MCSA · VMware · LPIC">
+<meta property="og:image" content="assets/avatar.jpg">
+<meta property="og:type" content="profile">
+<meta name="theme-color" content="#0b1220">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080e1a;
+    --bg-2: #0f172a;
+    --card: rgba(19, 30, 51, 0.72);
+    --card-solid: #131e33;
+    --line: rgba(56, 225, 176, 0.14);
+    --line-subtle: #1e2d4a;
+    --text: #eef3fb;
+    --muted: #94a3b8;
+    --gold: #38e1b0;
+    --gold-dim: rgba(56, 225, 176, 0.12);
+    --blue: #5aa8ff;
+    --radius: 16px;
+    --maxw: 1180px;
+    --font: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.65);
+  }
+  [data-theme="light"] {
+    --bg: #f4f7fb;
+    --bg-2: #e9eff8;
+    --card: rgba(255, 255, 255, 0.88);
+    --card-solid: #ffffff;
+    --line: rgba(13, 158, 118, 0.22);
+    --line-subtle: #d6e0ee;
+    --text: #0f172a;
+    --muted: #475569;
+    --gold: #0d9e76;
+    --gold-dim: rgba(13, 158, 118, 0.1);
+    --blue: #2563eb;
+    --shadow: 0 18px 36px -18px rgba(15, 23, 42, 0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+  body {
+    font-family: var(--font);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(56, 225, 176, 0.05) 0%, transparent 45%),
+      radial-gradient(circle at 85% 30%, rgba(90, 168, 255, 0.06) 0%, transparent 45%),
+      linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background .3s, color .3s;
+    overflow-x: hidden;
+  }
+  [data-theme="light"] body {
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(13, 158, 118, 0.06) 0%, transparent 45%),
+      radial-gradient(circle at 85% 30%, rgba(37, 99, 235, 0.06) 0%, transparent 45%),
+      linear-gradient(to right, rgba(15,23,42,0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15,23,42,0.03) 1px, transparent 1px);
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  .mono { font-family: var(--mono); letter-spacing: 1.4px; text-transform: uppercase; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--gold); color: #04221a; padding: 8px 14px; border-radius: 8px; font-weight: 700; }
+  .skip:focus { left: 8px; z-index: 100; }
+
+  html[lang="vi"] [lang="en"], html[lang="en"] [lang="vi"] { display: none !important; }
+
+  /* ========== HEADER ========== */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line-subtle);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 80px; gap: 20px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .mark {
+    width: 48px; height: 48px; border-radius: 12px;
+    border: 1px solid var(--line);
+    background: linear-gradient(135deg, var(--bg-2), var(--card-solid));
+    display: grid; place-items: center; position: relative;
+    font-weight: 800; font-size: 1.25rem; letter-spacing: -0.5px; color: var(--gold);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+  .mark::after {
+    content: ""; position: absolute; top: 9px; right: 9px;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+    box-shadow: 0 0 8px var(--gold);
+  }
+  .brand b { display: block; white-space: nowrap; font-weight: 800; font-size: 1.02rem; letter-spacing: .4px; }
+  .brand small { display: block; font-family: var(--mono); font-size: .62rem; letter-spacing: 1.2px; color: var(--gold); text-transform: uppercase; }
+  .nav ul { display: flex; gap: 28px; list-style: none; }
+  .nav ul a { font-weight: 600; font-size: .94rem; color: var(--muted); transition: color .2s; position: relative; padding: 6px 0; }
+  .nav ul a::after {
+    content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 2px;
+    background: var(--gold); transition: width .25s ease; border-radius: 2px;
+  }
+  .nav ul a:hover { color: var(--text); }
+  .nav ul a:hover::after { width: 100%; }
+
+  .nav-actions { display: flex; align-items: center; gap: 12px; }
+  .lang { display: flex; align-items: center; font-family: var(--mono); font-size: .78rem; border: 1px solid var(--line-subtle); border-radius: 10px; overflow: hidden; background: var(--bg-2); }
+  .lang button { background: none; border: 0; color: var(--muted); padding: 7px 11px; cursor: pointer; font: inherit; font-weight: 600; transition: all .2s; }
+  .lang button.on { color: #04221a; background: var(--gold); }
+  .icon-btn {
+    width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line-subtle);
+    background: var(--bg-2); color: var(--text); cursor: pointer; display: grid; place-items: center; font-size: 1rem;
+    transition: border-color .2s, color .2s;
+  }
+  .icon-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .menu-btn { display: none; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 12px;
+    font-weight: 700; font-size: .86rem; letter-spacing: .8px; text-transform: uppercase;
+    border: 1px solid transparent; transition: transform .2s, box-shadow .2s, border-color .2s, background .2s;
+  }
+  .btn-gold { background: linear-gradient(135deg, var(--gold), color-mix(in srgb, var(--gold) 80%, var(--blue))); color: #04221a; }
+  .btn-gold:hover { box-shadow: 0 10px 28px -8px color-mix(in srgb, var(--gold) 65%, transparent); transform: translateY(-2px); }
+  .btn-line { border-color: var(--line-subtle); background: var(--card); color: var(--text); backdrop-filter: blur(8px); }
+  .btn-line:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .btn .arr { font-size: 1.05rem; transition: transform .2s; }
+  .btn:hover .arr { transform: translate(3px, -2px); }
+
+  /* ========== HERO ========== */
+  .hero {
+    position: relative; min-height: calc(100vh - 80px); display: flex; align-items: center; overflow: hidden;
+  }
+  .hero .wrap { position: relative; z-index: 2; width: 100%; padding-top: 56px; padding-bottom: 68px; }
+  .tag {
+    font-size: .75rem; color: var(--gold); display: inline-flex; align-items: center; gap: 10px;
+    padding: 7px 14px; border-radius: 999px; background: var(--gold-dim); border: 1px solid var(--line);
+  }
+  .tag::before {
+    content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 25%, transparent); animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 8px transparent; } }
+
+  .hero h1 {
+    font-family: 'Space Grotesk', var(--font); font-weight: 700;
+    font-size: clamp(2.6rem, 6vw, 4.8rem); line-height: 1.06; letter-spacing: -1.5px;
+    margin: 20px 0 18px; max-width: 760px;
+  }
+  .hero h1 em {
+    display: block; width: fit-content; font-style: normal;
+    background: linear-gradient(90deg, var(--gold), var(--blue));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lead { color: var(--muted); font-size: 1.08rem; max-width: 590px; line-height: 1.72; }
+  .hero-cta { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; max-width: 620px; }
+  .hero-pill {
+    font-family: var(--mono); font-size: .72rem; color: var(--muted);
+    padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line-subtle); background: var(--card);
+  }
+  .hero-pill b { color: var(--gold); }
+
+  /* Orbit Graphic */
+  .orbit {
+    position: absolute; z-index: 1; right: -110px; top: 50%; transform: translateY(-50%);
+    width: min(760px, 60vw); aspect-ratio: 1; color: var(--text); pointer-events: none;
+  }
+  .orbit svg { width: 100%; height: 100%; overflow: visible; }
+  .spin { transform-origin: 400px 400px; animation: spin linear infinite; }
+  .s1 { animation-duration: 60s; }
+  .s2 { animation-duration: 90s; animation-direction: reverse; }
+  .s3 { animation-duration: 120s; }
+  .s4 { animation-duration: 40s; animation-direction: reverse; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .orbit text { font-family: var(--mono); letter-spacing: 2px; }
+  .hud { position: absolute; z-index: 2; font-size: .75rem; color: var(--muted); }
+  .hud.t { top: 48px; right: 40px; display: flex; align-items: center; gap: 12px; }
+  .hud.t i { width: 36px; height: 1px; background: currentColor; display: inline-block; }
+  .hud.t2 { top: 76px; right: 40px; font-size: .66rem; text-align: right; line-height: 1.8; }
+  .hud.t2 b { color: var(--gold); font-weight: 600; }
+
+  /* ========== SECTIONS ========== */
+  section { padding: 88px 0; border-top: 1px solid var(--line-subtle); position: relative; }
+  .sec-head { margin-bottom: 40px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .sec-head .mono { color: var(--gold); font-size: .78rem; display: block; }
+  h2 { font-weight: 900; text-transform: uppercase; letter-spacing: -.03em; font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.08; margin-top: 8px; }
+  h2 em { font-style: italic; color: var(--gold); font-weight: 700; }
+
+  .card {
+    background: var(--card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--line-subtle);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    transition: border-color .25s, transform .25s, box-shadow .25s;
+  }
+  .card:hover {
+    border-color: color-mix(in srgb, var(--gold) 50%, var(--line-subtle));
+    transform: translateY(-3px);
+  }
+  .card h3 { font-weight: 800; font-size: 1.15rem; margin-bottom: 12px; }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 240px 1.35fr 1fr; gap: 22px; align-items: stretch; }
+  .photo {
+    position: relative; border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--line-subtle); background: var(--card-solid); min-height: 270px;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+  .photo:hover img { transform: scale(1.03); }
+  .photo span {
+    position: absolute; left: 12px; bottom: 12px; font-size: .65rem; padding: 5px 10px; border-radius: 8px;
+    background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(8px);
+    border: 1px solid var(--line); color: var(--gold);
+  }
+  .about p { color: var(--muted); font-size: 1rem; }
+  .about p + p { margin-top: 12px; }
+  .info { list-style: none; }
+  .info li { display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px dashed var(--line-subtle); font-size: .93rem; align-items: baseline; }
+  .info li:last-child { border: 0; padding-bottom: 0; }
+  .info .k { color: var(--muted); min-width: 96px; font-size: .7rem; }
+  .info a:hover { color: var(--gold); }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line-subtle); }
+  .stat { background: var(--bg-2); border: 1px solid var(--line-subtle); border-radius: 12px; padding: 14px 16px; }
+  .stat b { font-weight: 900; font-size: 2.1rem; line-height: 1; color: var(--gold); display: block; margin-bottom: 4px; }
+  .stat span { color: var(--muted); font-size: .84rem; font-weight: 500; }
+
+  /* Experience */
+  .timeline { position: relative; padding-left: 34px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 8px; top: 10px; bottom: 10px; width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--blue), transparent); border-radius: 2px;
+  }
+  .job { position: relative; margin-bottom: 24px; }
+  .job::before {
+    content: ""; position: absolute; left: -34px; top: 32px; width: 18px; height: 18px;
+    border-radius: 50%; background: var(--bg); border: 3px solid var(--gold);
+    box-shadow: 0 0 0 4px var(--gold-dim);
+  }
+  .job:first-child::before { background: var(--gold); }
+  .job-top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+  .job h3 { font-size: 1.26rem; margin: 0; }
+  .company { color: var(--gold); font-weight: 600; margin-top: 4px; font-size: .96rem; }
+  .date {
+    font-family: var(--mono); font-size: .74rem; color: var(--gold);
+    background: var(--gold-dim); border: 1px solid var(--line);
+    padding: 5px 12px; border-radius: 8px; white-space: nowrap;
+  }
+  .job ul { margin-top: 18px; padding-left: 18px; color: var(--muted); columns: 2; column-gap: 36px; font-size: .95rem; }
+  .job li { margin-bottom: 8px; break-inside: avoid; }
+  .job li::marker { color: var(--gold); }
+
+  details summary {
+    cursor: pointer; margin-top: 14px; font-family: var(--mono); font-size: .76rem; color: var(--gold);
+    list-style: none; display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 8px; background: var(--bg-2); border: 1px solid var(--line-subtle);
+  }
+  details summary:hover { border-color: var(--gold); }
+  details summary::-webkit-details-marker { display: none; }
+  details[open] summary .more, details:not([open]) summary .less { display: none; }
+
+  /* Skills */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .skill-card { display: flex; flex-direction: column; }
+  .skill-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .skill-ico {
+    width: 48px; height: 48px; border-radius: 14px;
+    display: grid; place-items: center;
+    background: rgba(56, 225, 176, 0.12);
+    border: 1px solid rgba(56, 225, 176, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: transform .25s ease, background .25s ease, border-color .25s ease;
+  }
+  [data-theme="light"] .skill-ico {
+    background: rgba(13, 158, 118, 0.1);
+    border-color: rgba(13, 158, 118, 0.22);
+  }
+  .skill-card:hover .skill-ico {
+    transform: translateY(-2px) scale(1.04);
+    background: rgba(56, 225, 176, 0.18);
+    border-color: var(--gold);
+  }
+  .skill-ico svg { width: 26px; height: 26px; display: block; }
+  .num {
+    font-family: var(--mono); color: var(--gold); font-size: .72rem; font-weight: 700;
+    padding: 4px 10px; border-radius: 6px; background: var(--gold-dim); border: 1px solid var(--line);
+  }
+  .skill-card h3 { margin-bottom: 16px; font-size: 1.16rem; letter-spacing: -.01em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+  .chip {
+    font-size: .8rem; font-weight: 500; padding: 6px 13px; border-radius: 999px;
+    border: 1px solid var(--line-subtle); background: var(--bg-2); color: var(--text);
+    transition: border-color .2s, background .2s, color .2s, transform .15s;
+  }
+  .chip:hover {
+    border-color: var(--gold); background: var(--gold-dim); color: var(--gold); transform: translateY(-1px);
+  }
+
+  /* Certs & Edu */
+  .certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .cert { position: relative; overflow: hidden; }
+  .cert::after {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--blue)); opacity: .75;
+  }
+  .cert .badge { font-weight: 900; font-size: 1.55rem; color: var(--gold); letter-spacing: -.02em; }
+  .cert p { color: var(--muted); font-size: .9rem; margin-top: 6px; min-height: 44px; }
+  .cert .yr {
+    font-family: var(--mono); font-size: .74rem; color: var(--text); margin-top: 14px;
+    display: inline-block; padding: 4px 10px; border-radius: 6px; background: var(--bg-2); border: 1px solid var(--line-subtle);
+  }
+  .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+  .edu .date { display: inline-block; margin-bottom: 12px; }
+  .edu p { color: var(--muted); font-size: .95rem; }
+
+  /* Contact */
+  .contact {
+    text-align: center; padding: 76px 28px; position: relative; overflow: hidden;
+    background:
+      radial-gradient(ellipse at top, color-mix(in srgb, var(--gold) 15%, transparent), transparent 65%),
+      radial-gradient(ellipse at bottom, color-mix(in srgb, var(--blue) 12%, transparent), transparent 65%),
+      var(--card);
+  }
+  .contact h2 { font-size: clamp(2.2rem, 5.5vw, 4rem); }
+  .contact p { color: var(--muted); max-width: 540px; margin: 16px auto 0; font-size: 1.02rem; }
+  .contact .hero-cta { justify-content: center; }
+
+  footer { padding: 28px 0; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line-subtle); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a:hover { color: var(--gold); }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.show { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .spin, .tag::before { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* Responsive */
+  @media (max-width: 1080px) {
+    .nav ul { gap: 20px; }
+    .orbit { opacity: .4; right: -250px; width: 720px; }
+    .hud.t, .hud.t2 { display: none; }
+    .about { grid-template-columns: 220px 1fr; }
+    .about > .card:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 900px) {
+    .nav ul {
+      position: absolute; top: 80px; left: 0; right: 0; flex-direction: column; gap: 0;
+      background: var(--bg); border-bottom: 1px solid var(--line-subtle); display: none;
+    }
+    .nav ul.open { display: flex; }
+    .nav ul a { display: block; padding: 15px 24px; border-bottom: 1px solid var(--line-subtle); }
+    .menu-btn { display: grid; }
+    .nav-actions .btn { display: none; }
+    .grid-3, .certs { grid-template-columns: 1fr 1fr; }
+    .edu { grid-template-columns: 1fr; }
+    .job ul { columns: 1; }
+  }
+  @media (max-width: 640px) {
+    .brand small { display: none; }
+    .orbit { opacity: .16; right: -320px; top: 58%; width: 600px; }
+    .about { grid-template-columns: 1fr; }
+    .photo { max-width: 280px; }
+    .grid-3, .certs { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat { padding: 12px; }
+    .stat b { font-size: 1.7rem; }
+    .btn { padding: 13px 18px; }
+  }
+  @media print {
+    header, .hero-cta, .orbit, .hud, footer { display: none !important; }
+    body { background: #fff !important; color: #000 !important; }
+    .card { box-shadow: none !important; border: 1px solid #ccc !important; break-inside: avoid; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="vi">Chuyển tới nội dung</span><span lang="en">Skip to content</span></a>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a href="#top" class="brand">
+      <span class="mark">HV</span>
+      <span><b>HENRY VU</b><small>System · Network · Security</small></span>
+    </a>
+    <ul id="menu">
+      <li><a href="#about"><span lang="vi">Giới thiệu</span><span lang="en">About</span></a></li>
+      <li><a href="#experience"><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span></a></li>
+      <li><a href="#skills"><span lang="vi">Chuyên môn</span><span lang="en">Skills</span></a></li>
+      <li><a href="#certs"><span lang="vi">Chứng chỉ</span><span lang="en">Certificates</span></a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-set="vi" class="on">VI</button><button data-set="en">EN</button>
+      </div>
+      <button class="icon-btn" id="themeBtn" aria-label="Light/Dark">☀</button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+      <a class="btn btn-gold" href="#contact"><span lang="vi">Kết nối</span><span lang="en">Contact</span><span class="arr">↗</span></a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<div class="hero" id="top">
+  <div class="orbit" aria-hidden="true">
+    <svg viewBox="0 0 800 800">
+      <defs>
+        <radialGradient id="core" cx="50%" cy="45%" r="60%">
+          <stop offset="0%" stop-color="var(--bg-2)"></stop>
+          <stop offset="100%" stop-color="var(--bg)"></stop>
+        </radialGradient>
+      </defs>
+      <circle cx="400" cy="400" r="360" fill="none" stroke="currentColor" stroke-opacity=".08" stroke-dasharray="2 10"></circle>
+      <circle cx="400" cy="400" r="300" fill="none" stroke="currentColor" stroke-opacity=".07"></circle>
+      <circle cx="400" cy="400" r="240" fill="none" stroke="currentColor" stroke-opacity=".06"></circle>
+      <g class="spin s1">
+        <ellipse cx="400" cy="400" rx="350" ry="140" transform="rotate(-35 400 400)" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.4"></ellipse>
+        <circle cx="113" cy="200" r="8" fill="var(--gold)"></circle>
+      </g>
+      <g class="spin s2">
+        <ellipse cx="400" cy="400" rx="330" ry="120" transform="rotate(50 400 400)" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="1.2"></ellipse>
+        <circle cx="612" cy="653" r="6" fill="var(--gold)"></circle>
+      </g>
+      <g class="spin s3">
+        <ellipse cx="400" cy="400" rx="345" ry="200" transform="rotate(95 400 400)" fill="none" stroke="currentColor" stroke-opacity=".22"></ellipse>
+        <circle cx="400" cy="55" r="5" fill="var(--blue)"></circle>
+      </g>
+      <g class="spin s4">
+        <circle cx="400" cy="400" r="270" fill="none" stroke="var(--gold)" stroke-opacity=".7" stroke-width="5" stroke-linecap="round" stroke-dasharray="180 1520"></circle>
+        <circle cx="400" cy="400" r="205" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="3" stroke-linecap="round" stroke-dasharray="90 1200"></circle>
+      </g>
+      <circle cx="400" cy="400" r="150" fill="url(#core)" stroke="currentColor" stroke-opacity=".12"></circle>
+      <circle cx="400" cy="400" r="150" fill="none" stroke="var(--gold)" stroke-opacity=".25" stroke-width="2" stroke-dasharray="60 880" transform="rotate(200 400 400)"></circle>
+      <text x="400" y="338" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity=".7">THE SYSTEM BEHIND</text>
+      <text x="388" y="438" text-anchor="middle" font-weight="900" font-size="120" fill="currentColor" style="font-family:var(--font);letter-spacing:-6px">HV</text>
+      <circle cx="486" cy="420" r="14" fill="var(--gold)"></circle>
+      <text x="400" y="478" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity=".7">INFRASTRUCTURE WITH PURPOSE</text>
+      <line x1="10" y1="400" x2="80" y2="400" stroke="currentColor" stroke-opacity=".25"></line>
+      <line x1="400" y1="10" x2="400" y2="60" stroke="currentColor" stroke-opacity=".25"></line>
+      <text x="700" y="300" font-size="13" fill="currentColor" fill-opacity=".45">01</text>
+      <text x="700" y="520" font-size="13" fill="currentColor" fill-opacity=".45">05</text>
+      <line x1="712" y1="315" x2="712" y2="500" stroke="currentColor" stroke-opacity=".2"></line>
+    </svg>
+  </div>
+  <div class="hud t mono">EST. 2019 <i></i> ENTERPRISE INFRASTRUCTURE</div>
+  <div class="hud t2 mono">CCNA · MCSA · VMWARE · LPIC<br><b>UPTIME</b> — 99.9%</div>
+
+  <div class="wrap">
+    <span class="tag mono reveal"><span lang="vi">Sẵn sàng cho cơ hội mới</span><span lang="en">Open to opportunities</span></span>
+    <h1 class="reveal">Henry Vu<em>IT System &amp;<br>Network Engineer</em></h1>
+    <p class="lead reveal" lang="vi">Kỹ sư hệ thống &amp; mạng chuyên thiết kế, vận hành và bảo mật hạ tầng doanh nghiệp ổn định, tốc độ cao: từ phòng máy chủ, firewall, mạng đa chi nhánh đến ảo hóa, sao lưu dự phòng và tự động hóa vận hành.</p>
+    <p class="lead reveal" lang="en">System &amp; Network Engineer specializing in designing, operating, and securing resilient enterprise infrastructure — from server rooms, firewalls, and multi-site networks to virtualization, disaster recovery, and IT automation.</p>
+    <div class="hero-cta reveal">
+      <a class="btn btn-gold" lang="vi" href="assets/CV_Henry_Vu_VI.pdf" download>Tải CV (PDF)<span class="arr">↓</span></a>
+      <a class="btn btn-gold" lang="en" href="assets/CV_Henry_Vu_EN.pdf" download>Download CV<span class="arr">↓</span></a>
+      <a class="btn btn-line" href="#experience"><span lang="vi">Xem kinh nghiệm</span><span lang="en">View experience</span><span class="arr">→</span></a>
+    </div>
+    <div class="hero-pills reveal">
+      <span class="hero-pill"><b>6+</b> <span lang="vi">Năm vận hành hạ tầng</span><span lang="en">Years Infrastructure Ops</span></span>
+      <span class="hero-pill"><b>HA</b> · VMware / Proxmox / Veeam</span>
+      <span class="hero-pill"><b>SEC</b> · FortiGate / Wazuh / ISO 27001</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 01 GIỚI THIỆU ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="mono">01 / <span lang="vi">Góc nhìn</span><span lang="en">Perspective</span></span>
+        <h2><span lang="vi">Về <em>tôi</em></span><span lang="en">About <em>me</em></span></h2>
+      </div>
+    </div>
+    <div class="about">
+      <div class="photo reveal">
+        <img src="assets/avatar.jpg" alt="Henry Vu" width="244" height="244">
+        <span class="mono">ID · HENRY VU</span>
+      </div>
+      <div class="card reveal">
+        <p lang="vi">Tôi là Kỹ sư Hệ thống &amp; Mạng với hơn 6 năm kinh nghiệm trực tiếp xây dựng, quản trị và bảo mật hạ tầng CNTT cho doanh nghiệp sản xuất và tài chính – dịch vụ.</p>
+        <p lang="vi">Thế mạnh của tôi nằm ở tư duy hệ thống tổng thể, khả năng xử lý sự cố nhanh dưới áp lực cao và tinh thần chủ động tự động hóa quy trình vận hành nhằm tối ưu độ ổn định và an toàn dữ liệu.</p>
+        <p lang="en">I am a System &amp; Network Engineer with 6+ years of hands-on experience designing, administering, and securing enterprise IT infrastructure across manufacturing and financial environments.</p>
+        <p lang="en">My core strengths include end-to-end architectural thinking, rapid troubleshooting under high pressure, and proactive operational automation to maximize system availability and data protection.</p>
+        <div class="stats">
+          <div class="stat"><b>6+</b><span lang="vi">Năm kinh nghiệm</span><span lang="en">Years in IT</span></div>
+          <div class="stat"><b>3</b><span lang="vi">Doanh nghiệp</span><span lang="en">Companies</span></div>
+          <div class="stat"><b>6</b><span lang="vi">Chứng chỉ &amp; Đào tạo</span><span lang="en">Certifications</span></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <ul class="info">
+          <li><span class="k mono"><span lang="vi">Khu vực</span><span lang="en">Location</span></span><span lang="vi">TP. Hồ Chí Minh / Sẵn sàng linh hoạt</span><span lang="en">Ho Chi Minh City / Flexible</span></li>
+          <li><span class="k mono">Email</span><a href="mailto:ducchinh.tech@gmail.com">ducchinh.tech@gmail.com</a></li>
+          <li><span class="k mono"><span lang="vi">Điện thoại</span><span lang="en">Phone</span></span><a href="tel:+84973497984">+84 973 497 984</a></li>
+          <li><span class="k mono"><span lang="vi">Ngôn ngữ</span><span lang="en">Languages</span></span><span lang="vi">Tiếng Việt, Tiếng Anh kỹ thuật</span><span lang="en">Vietnamese, Technical English</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 KINH NGHIỆM ================= -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="mono">02 / <span lang="vi">Hành trình</span><span lang="en">Journey</span></span>
+        <h2><span lang="vi">Kinh nghiệm <em>làm việc</em></span><span lang="en">Work <em>experience</em></span></h2>
+      </div>
+    </div>
+    <div class="timeline">
+
+      <article class="job card reveal">
+        <div class="job-top">
+          <div>
+            <h3>Senior IT System &amp; Network Administrator / Infrastructure Engineer</h3>
+            <div class="company">PEC Manufacturing Vietnam Co., Ltd</div>
+          </div>
+          <span class="date">05/2022 — 10/2026</span>
+        </div>
+        <ul lang="vi">
+          <li>Thiết kế, cấu hình và duy trì hạ tầng Routing &amp; Switching, VLAN, LACP và VPN kết nối đa chi nhánh – trụ sở</li>
+          <li>Quản trị tường lửa và bảo mật biên: FortiGate, Cisco, Meraki, Kerio Control, UniFi Enterprise</li>
+          <li>Triển khai và vận hành cụm ảo hóa HA trên VMware vSphere 7–8, Proxmox VE và KVM</li>
+          <li>Thiết kế, thi công chuẩn hóa tủ rack, hệ thống cáp mạng và phòng máy chủ</li>
+          <li>Quản trị lưu trữ tập trung (NAS, TrueNAS/ZFS, CEPH, Storage Share) và phân quyền dữ liệu doanh nghiệp</li>
+          <li>Xây dựng giải pháp sao lưu &amp; phục hồi thảm họa (Veeam Backup &amp; Replication, Proxmox Backup Server, Cluster HA)</li>
+          <li>Triển khai giám sát tập trung 24/7 qua Zabbix và cảnh báo sự cố tự động</li>
+          <li>Quản trị các dịch vụ mạng lõi: Active Directory, DHCP, DNS, SNMP, SMTP, NAT, Site-to-Site &amp; Client VPN</li>
+        </ul>
+        <ul lang="en">
+          <li>Designed, configured, and maintained multi-site Routing &amp; Switching, VLAN, LACP, and VPN infrastructure</li>
+          <li>Administered perimeter firewalls and network security: FortiGate, Cisco, Meraki, Kerio Control, UniFi Enterprise</li>
+          <li>Deployed and operated High Availability virtualization clusters on VMware vSphere 7–8, Proxmox VE, and KVM</li>
+          <li>Designed and structured server rooms, network cabinets, and enterprise rack layouts</li>
+          <li>Managed centralized storage systems (NAS, TrueNAS/ZFS, CEPH, Storage Share) and enterprise file permissions</li>
+          <li>Implemented enterprise backup &amp; disaster recovery (Veeam Backup &amp; Replication, Proxmox Backup Server, Cluster HA)</li>
+          <li>Deployed 24/7 centralized infrastructure monitoring and automated alerting with Zabbix</li>
+          <li>Administered core network and directory services: Active Directory, DHCP, DNS, SNMP, SMTP, NAT, and VPN</li>
+        </ul>
+        <details>
+          <summary><span class="more"><span lang="vi">+ Xem chi tiết vận hành</span><span lang="en">+ Show operational details</span></span><span class="less"><span lang="vi">− Thu gọn</span><span lang="en">− Show less</span></span></summary>
+          <ul lang="vi">
+            <li>Vận hành ổn định toàn bộ hạ tầng máy chủ vật lý, máy chủ ảo và thiết bị mạng hằng ngày</li>
+            <li>Quản trị hệ thống Email doanh nghiệp và chính sách bảo mật thư điện tử</li>
+            <li>Triển khai và kiểm soát Endpoint Security tập trung (Kaspersky Endpoint Security, Symantec)</li>
+            <li>Quản lý vòng đời tài khoản Domain, Email, VPN và phân quyền truy cập nhân sự</li>
+            <li>Quản lý tài sản CNTT (phần cứng, bản quyền phần mềm) và xây dựng tài liệu kỹ thuật/SOP</li>
+            <li>Hỗ trợ kỹ thuật cấp cao cho người dùng và điều phối thiết bị văn phòng, tổng đài</li>
+          </ul>
+          <ul lang="en">
+            <li>Maintained daily availability of physical servers, virtual machines, and network appliances</li>
+            <li>Administered enterprise email systems and mail security policies</li>
+            <li>Deployed and enforced centralized Endpoint Security policies (Kaspersky Endpoint Security, Symantec)</li>
+            <li>Managed user identity lifecycle across Active Directory, Email, and VPN access</li>
+            <li>Managed IT hardware/software asset inventories and authored technical SOP documentation</li>
+            <li>Provided escalated technical support and oversaw office AV/PBX systems</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="job card reveal">
+        <div class="job-top">
+          <div>
+            <h3>IT Infrastructure &amp; Technical Support Specialist</h3>
+            <div class="company">Golden Lotus One Member Co., Ltd</div>
+          </div>
+          <span class="date">08/2020 — 05/2022</span>
+        </div>
+        <ul lang="vi">
+          <li>Vận hành, giám sát định kỳ hệ thống mạng, máy chủ và tường lửa doanh nghiệp</li>
+          <li>Cấu hình router, switch, firewall và các chính sách phòng chống xâm nhập IDS/IPS</li>
+          <li>Quản trị hạ tầng switching và phủ sóng mạng không dây (Wireless) toàn văn phòng</li>
+          <li>Phối hợp thiết kế và triển khai giải pháp hạ tầng CNTT cho nội bộ và đối tác</li>
+          <li>Triển khai, nâng cấp hệ điều hành Windows, bộ ứng dụng văn phòng và phần mềm nghiệp vụ</li>
+          <li>Chẩn đoán, xử lý sự cố phần cứng, phần mềm và tối ưu hiệu năng thiết bị đầu cuối</li>
+          <li>Quản lý đường truyền Internet dự phòng, hệ thống thoại và thiết bị hội nghị trực tuyến</li>
+          <li>Tham gia triển khai các dự án nâng cấp hạ tầng mạng và máy chủ cùng đội ngũ IT</li>
+        </ul>
+        <ul lang="en">
+          <li>Operated and monitored enterprise networks, servers, and firewall appliances</li>
+          <li>Configured routers, switches, firewalls, and IDS/IPS intrusion prevention policies</li>
+          <li>Administered office switching infrastructure and enterprise wireless networks</li>
+          <li>Collaborated on designing and deploying IT infrastructure solutions for internal teams and partners</li>
+          <li>Deployed and upgraded Windows OS, office suites, and business applications</li>
+          <li>Diagnosed and resolved hardware, software, and endpoint performance issues</li>
+          <li>Managed redundant Internet links, telephony, and video conferencing systems</li>
+          <li>Supported core network and server upgrade projects alongside the IT engineering team</li>
+        </ul>
+      </article>
+
+      <article class="job card reveal">
+        <div class="job-top">
+          <div>
+            <h3><span lang="vi">Chuyên viên Hỗ trợ Hạ tầng IT</span><span lang="en">IT Support Specialist</span></h3>
+            <div class="company"><span lang="vi">Vietcombank — Chi nhánh Thủ Đức</span><span lang="en">Vietcombank — Thu Duc Branch</span></div>
+          </div>
+          <span class="date">03/2019 — 08/2020</span>
+        </div>
+        <ul lang="vi">
+          <li>Cài đặt, chuẩn hóa và xử lý sự cố máy trạm, hệ điều hành và ứng dụng nghiệp vụ ngân hàng</li>
+          <li>Chẩn đoán, khắc phục nhanh các lỗi phần cứng, phần mềm và kết nối mạng chi nhánh</li>
+          <li>Thực hiện quy trình sao lưu, kiểm tra tính toàn vẹn và phục hồi dữ liệu định kỳ</li>
+          <li>Quản trị tổng đài nội bộ PBX, đường truyền chuyên dụng và hệ thống phòng họp trực tuyến</li>
+          <li>Kiểm kê tài sản CNTT, theo dõi bảo hành và lập kế hoạch bảo trì thiết bị định kỳ</li>
+          <li>Hướng dẫn nhân viên tuân thủ quy định an toàn thông tin và sử dụng phần mềm nội bộ</li>
+          <li>Cập nhật, lưu trữ hồ sơ vận hành hệ thống CNTT đáp ứng tiêu chuẩn quản lý ISO</li>
+          <li>Làm việc với các nhà cung cấp dịch vụ về bảo trì, sửa chữa và nâng cấp thiết bị</li>
+        </ul>
+        <ul lang="en">
+          <li>Provisioned, standardized, and troubleshot workstations, OS, and core banking applications</li>
+          <li>Diagnosed and resolved hardware, software, and branch network connectivity incidents</li>
+          <li>Executed scheduled data backup, integrity verification, and recovery procedures</li>
+          <li>Administered internal PBX telephony, dedicated lines, and video conferencing rooms</li>
+          <li>Conducted IT asset inventories, warranty tracking, and preventive maintenance schedules</li>
+          <li>Trained staff on information security compliance and internal software usage</li>
+          <li>Maintained IT operational records aligned with ISO compliance standards</li>
+          <li>Coordinated with external vendors for hardware warranty, maintenance, and repairs</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 CHUYÊN MÔN ================= -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="mono">03 / <span lang="vi">Chuyên môn</span><span lang="en">Expertise</span></span>
+        <h2><span lang="vi">Kỹ năng <em>cốt lõi</em></span><span lang="en">Core <em>skills</em></span></h2>
+      </div>
+    </div>
+    <div class="grid-3">
+      <!-- 01 Network -->
+      <div class="card skill-card reveal">
+        <div class="skill-head">
+          <div class="skill-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="#38bdf8" stroke-width="1.8"/>
+              <ellipse cx="12" cy="12" rx="4.2" ry="9" stroke="#38bdf8" stroke-width="1.6"/>
+              <path d="M3.5 9h17M3.5 15h17" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="num">/ 01</span>
+        </div>
+        <h3><span lang="vi">Hạ tầng mạng &amp; Kết nối</span><span lang="en">Network &amp; Connectivity</span></h3>
+        <div class="chips">
+          <span class="chip">Routing &amp; Switching</span>
+          <span class="chip">VLAN / LACP / HA</span>
+          <span class="chip">SD-WAN</span>
+          <span class="chip">IPsec / WireGuard VPN</span>
+          <span class="chip">DHCP / DNS / NAT</span>
+          <span class="chip">Cisco / HPE / UniFi</span>
+          <span class="chip">MikroTik / Teltonika</span>
+          <span class="chip">Enterprise Wireless</span>
+        </div>
+      </div>
+
+      <!-- 02 Security -->
+      <div class="card skill-card reveal">
+        <div class="skill-head">
+          <div class="skill-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 2.8L4.5 6.1v5.6c0 4.9 3.2 9.4 7.5 10.6 4.3-1.2 7.5-5.7 7.5-10.6V6.1L12 2.8z" fill="#38bdf8" fill-opacity=".22" stroke="#60a5fa" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M12 2.8v19.5c4.3-1.2 7.5-5.7 7.5-10.6V6.1L12 2.8z" fill="#3b82f6" fill-opacity=".35"/>
+            </svg>
+          </div>
+          <span class="num">/ 02</span>
+        </div>
+        <h3><span lang="vi">Bảo mật &amp; Định danh</span><span lang="en">Security &amp; Identity</span></h3>
+        <div class="chips">
+          <span class="chip">FortiGate</span>
+          <span class="chip">Cisco Meraki</span>
+          <span class="chip">Kerio Control</span>
+          <span class="chip">IDS / IPS</span>
+          <span class="chip">SIEM / Wazuh</span>
+          <span class="chip">IAM / MFA / RADIUS</span>
+          <span class="chip">Kaspersky Endpoint</span>
+          <span class="chip">Symantec</span>
+        </div>
+      </div>
+
+      <!-- 03 Systems -->
+      <div class="card skill-card reveal">
+        <div class="skill-head">
+          <div class="skill-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="4" width="18" height="12" rx="2" fill="#38bdf8" fill-opacity=".25" stroke="#38bdf8" stroke-width="1.7"/>
+              <path d="M3 13.5h18" stroke="#94a3b8" stroke-width="1.5"/>
+              <path d="M9.5 16v3M14.5 16v3M7.5 19.5h9" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="num">/ 03</span>
+        </div>
+        <h3><span lang="vi">Hệ thống &amp; Ảo hóa</span><span lang="en">Systems &amp; Virtualization</span></h3>
+        <div class="chips">
+          <span class="chip">Windows Server</span>
+          <span class="chip">Linux</span>
+          <span class="chip">VMware vSphere 7–8</span>
+          <span class="chip">Proxmox VE</span>
+          <span class="chip">Active Directory</span>
+          <span class="chip">Microsoft 365</span>
+          <span class="chip">Docker &amp; K8s</span>
+          <span class="chip">TrueNAS / ZFS / DFS</span>
+        </div>
+      </div>
+
+      <!-- 04 Backup & Monitoring -->
+      <div class="card skill-card reveal">
+        <div class="skill-head">
+          <div class="skill-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 3.5h11.5L20.5 7.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V5A1.5 1.5 0 0 1 5 3.5z" fill="#818cf8" fill-opacity=".28" stroke="#818cf8" stroke-width="1.7" stroke-linejoin="round"/>
+              <rect x="7" y="3.5" width="7.5" height="5" rx=".8" fill="#e2e8f0"/>
+              <rect x="6.5" y="13" width="11" height="7.5" rx="1" fill="#e2e8f0"/>
+              <path d="M8.5 15.5h7M8.5 18h5" stroke="#64748b" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="num">/ 04</span>
+        </div>
+        <h3><span lang="vi">Sao lưu &amp; Giám sát</span><span lang="en">Backup &amp; Observability</span></h3>
+        <div class="chips">
+          <span class="chip">Veeam Backup &amp; Replication</span>
+          <span class="chip">Proxmox Backup Server</span>
+          <span class="chip">NAS &amp; Disaster Recovery</span>
+          <span class="chip">Zabbix Monitoring</span>
+          <span class="chip"><span lang="vi">Thiết kế phòng máy chủ</span><span lang="en">Server Room Design</span></span>
+        </div>
+      </div>
+
+      <!-- 05 IT Operations -->
+      <div class="card skill-card reveal">
+        <div class="skill-head">
+          <div class="skill-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M9 6.5V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v1.5" stroke="#f43f5e" stroke-width="1.8" stroke-linecap="round"/>
+              <rect x="3.5" y="6.5" width="17" height="13.5" rx="2.5" fill="#f43f5e" fill-opacity=".85"/>
+              <path d="M3.5 12h17" stroke="#fda4af" stroke-width="1.5"/>
+              <rect x="10.5" y="10.5" width="3" height="3" rx=".6" fill="#fde047"/>
+            </svg>
+          </div>
+          <span class="num">/ 05</span>
+        </div>
+        <h3><span lang="vi">Vận hành &amp; Tự động hóa</span><span lang="en">IT Operations &amp; Automation</span></h3>
+        <div class="chips">
+          <span class="chip">PowerShell / Python / Bash</span>
+          <span class="chip">IT Asset Management</span>
+          <span class="chip">Service Desk &amp; SOP</span>
+          <span class="chip">Incident &amp; Change Mgmt</span>
+          <span class="chip">ISO 27001 Compliance</span>
+        </div>
+      </div>
+
+      <!-- 06 Soft / Professional Skills -->
+      <div class="card skill-card reveal">
+        <div class="skill-head">
+          <div class="skill-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M3.5 11.5l4.2-4.2c1.2-1.2 3.1-1.2 4.3 0l.8.8 1.4-1.4c1.2-1.2 3.1-1.2 4.3 0l2 2c1.2 1.2 1.2 3.1 0 4.3l-5.6 5.6c-1.4 1.4-3.7 1.4-5.1 0l-6.3-6.3z" fill="#fbbf24" fill-opacity=".85" stroke="#f59e0b" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M9.5 12.5l3 3M11.5 10.5l3 3" stroke="#b45309" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="num">/ 06</span>
+        </div>
+        <h3><span lang="vi">Kỹ năng bổ trợ</span><span lang="en">Professional Skills</span></h3>
+        <div class="chips">
+          <span class="chip"><span lang="vi">Phân tích &amp; Xử lý sự cố</span><span lang="en">Root-Cause Analysis</span></span>
+          <span class="chip"><span lang="vi">Tài liệu hóa hệ thống</span><span lang="en">Technical Documentation</span></span>
+          <span class="chip"><span lang="vi">Làm việc nhóm &amp; Điều phối</span><span lang="en">Cross-Team Collaboration</span></span>
+          <span class="chip"><span lang="vi">Chịu áp lực cao</span><span lang="en">High-Pressure Resilience</span></span>
+          <span class="chip"><span lang="vi">Tiếng Anh chuyên ngành</span><span lang="en">Technical English</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 CHỨNG CHỈ & HỌC VẤN ================= -->
+<section id="certs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="mono">04 / <span lang="vi">Nền tảng</span><span lang="en">Foundation</span></span>
+        <h2><span lang="vi">Chứng chỉ &amp; <em>học vấn</em></span><span lang="en">Certificates &amp; <em>education</em></span></h2>
+      </div>
+    </div>
+    <div class="certs">
+      <div class="card cert reveal">
+        <div class="badge">CCNA</div>
+        <p>Cisco Certified Network Associate</p>
+        <span class="yr">12 / 2019</span>
+      </div>
+      <div class="card cert reveal">
+        <div class="badge">MCSA</div>
+        <p>Windows Server Network Administration</p>
+        <span class="yr">12 / 2021</span>
+      </div>
+      <div class="card cert reveal">
+        <div class="badge">VMware</div>
+        <p>vSphere 7.x — Install, Configure, Manage</p>
+        <span class="yr">05 / 2022</span>
+      </div>
+      <div class="card cert reveal">
+        <div class="badge">LPIC 1–2</div>
+        <p>Linux System Administration</p>
+        <span class="yr">06 / 2023</span>
+      </div>
+      <div class="card cert reveal">
+        <div class="badge">CKA</div>
+        <p>Certified Kubernetes Administrator (<span lang="vi">Khóa đào tạo</span><span lang="en">Training</span>)</p>
+        <span class="yr">03 / 2025</span>
+      </div>
+      <div class="card cert reveal">
+        <div class="badge">Cloud</div>
+        <p>Cloud Computing Fundamentals (<span lang="vi">Khóa đào tạo</span><span lang="en">Training</span>)</p>
+        <span class="yr">2025</span>
+      </div>
+    </div>
+    <div class="edu">
+      <div class="card reveal">
+        <span class="date">2017 — 2021</span>
+        <h3><span lang="vi">Công nghệ Kỹ thuật Điện – Điện tử</span><span lang="en">Electrical – Electronic Engineering Technology</span></h3>
+        <p lang="vi">Trường Đại học Sư phạm Kỹ thuật TP.HCM · Tốt nghiệp loại Khá</p>
+        <p lang="en">Ho Chi Minh City University of Technology and Education · Graduated with "Good" classification</p>
+      </div>
+      <div class="card reveal">
+        <span class="date">2014 — 2016</span>
+        <h3><span lang="vi">Công nghệ Kỹ thuật Điện tử</span><span lang="en">Electronic Engineering Technology</span></h3>
+        <p lang="vi">Trung cấp Thực hành Sư phạm Kỹ thuật · Tốt nghiệp loại Khá</p>
+        <p lang="en">Technical Pedagogical Practice College · Graduated with "Good" classification</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 KẾT NỐI ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="card contact reveal">
+      <span class="mono" style="color:var(--gold);font-size:.78rem">05 / <span lang="vi">Kết nối</span><span lang="en">Contact</span></span>
+      <h2><span lang="vi">Cùng <em>làm việc</em><br>với nhau</span><span lang="en">Let's work<br><em>together</em></span></h2>
+      <p lang="vi">Bạn đang tìm kiếm một Kỹ sư Hệ thống &amp; Mạng đáng tin cậy để vận hành và nâng cấp hạ tầng doanh nghiệp? Tôi sẵn sàng trao đổi chi tiết. Thông tin người tham chiếu sẽ được cung cấp khi có yêu cầu.</p>
+      <p lang="en">Looking for a reliable System &amp; Network Engineer to operate and scale your enterprise infrastructure? Let's connect. References are available upon request.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="mailto:ducchinh.tech@gmail.com">ducchinh.tech@gmail.com <span class="arr">↗</span></a>
+        <a class="btn btn-line" href="tel:+84973497984">+84 973 497 984</a>
+        <a class="btn btn-line" lang="vi" href="assets/CV_Henry_Vu_VI.pdf" download>CV (PDF) <span class="arr">↓</span></a>
+        <a class="btn btn-line" lang="en" href="assets/CV_Henry_Vu_EN.pdf" download>CV (PDF) <span class="arr">↓</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Henry Vu · System &amp; Network Engineer</span>
+    <a href="#top"><span lang="vi">Lên đầu trang ↑</span><span lang="en">Back to top ↑</span></a>
+  </div>
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const titles = {
+    vi: 'Henry Vu — Kỹ sư Hệ thống & Mạng',
+    en: 'Henry Vu — IT System & Network Engineer'
+  };
+  function setLang(l) {
+    root.lang = l;
+    document.title = titles[l] || titles.vi;
+    store.set('lang', l);
+    document.querySelectorAll('[data-set]').forEach(b => b.classList.toggle('on', b.dataset.set === l));
+  }
+  const urlLang = new URLSearchParams(location.search).get('lang');
+  setLang(urlLang || store.get('lang') || (navigator.language.startsWith('vi') ? 'vi' : 'en'));
+  document.querySelectorAll('[data-set]').forEach(b => b.onclick = () => setLang(b.dataset.set));
+
+  const themeBtn = document.getElementById('themeBtn');
+  function setTheme(t) {
+    root.dataset.theme = t;
+    themeBtn.textContent = t === 'light' ? '☾' : '☀';
+    store.set('theme', t);
+  }
+  setTheme(store.get('theme') || 'dark');
+  themeBtn.onclick = () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
+
+  const menu = document.getElementById('menu'), menuBtn = document.getElementById('menuBtn');
+  menuBtn.onclick = () => menuBtn.setAttribute('aria-expanded', menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+  }), { threshold: .1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
