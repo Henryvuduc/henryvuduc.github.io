@@ -240,6 +240,22 @@
   .stat b { font-weight: 900; font-size: 2.1rem; line-height: 1; color: var(--gold); display: block; margin-bottom: 4px; }
   .stat span { color: var(--muted); font-size: .84rem; font-weight: 500; }
 
+  /* Achievements */
+  .ach-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .ach { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 12px; }
+  .ach::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--blue)); opacity: .75; }
+  .ach-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .ach-no { font-family: 'Space Grotesk', var(--font); font-weight: 700; font-size: 2.4rem; line-height: 1;
+    background: linear-gradient(90deg, var(--gold), var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ach h3 { margin: 0; font-size: 1.14rem; line-height: 1.35; }
+  .ach p { color: var(--muted); font-size: .95rem; }
+  .ach .chips { margin-top: auto; padding-top: 4px; }
+  .ach ul { color: var(--muted); font-size: .95rem; padding-left: 18px; margin-top: -4px; }
+  .ach li { margin-bottom: 4px; }
+  .ach li::marker { color: var(--gold); }
+  .ach li b { color: var(--text); font-weight: 600; }
+
   /* Experience */
   .timeline { position: relative; padding-left: 34px; }
   .timeline::before {
@@ -371,7 +387,7 @@
     .menu-btn { display: grid; }
     .nav-actions .btn { display: none; }
     .grid-3, .certs { grid-template-columns: 1fr 1fr; }
-    .edu { grid-template-columns: 1fr; }
+    .edu, .ach-grid { grid-template-columns: 1fr; }
     .job ul { columns: 1; }
   }
   @media (max-width: 640px) {
@@ -407,6 +423,7 @@
       <li><a href="#about"><span lang="vi">Giới thiệu</span><span lang="en">About</span></a></li>
       <li><a href="#experience"><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span></a></li>
       <li><a href="#skills"><span lang="vi">Chuyên môn</span><span lang="en">Skills</span></a></li>
+      <li><a href="#achievements"><span lang="vi">Thành tựu</span><span lang="en">Achievements</span></a></li>
       <li><a href="#certs"><span lang="vi">Chứng chỉ</span><span lang="en">Certificates</span></a></li>
     </ul>
     <div class="nav-actions">
@@ -459,7 +476,7 @@
       <line x1="10" y1="400" x2="80" y2="400" stroke="currentColor" stroke-opacity=".25"></line>
       <line x1="400" y1="10" x2="400" y2="60" stroke="currentColor" stroke-opacity=".25"></line>
       <text x="700" y="300" font-size="13" fill="currentColor" fill-opacity=".45">01</text>
-      <text x="700" y="520" font-size="13" fill="currentColor" fill-opacity=".45">05</text>
+      <text x="700" y="520" font-size="13" fill="currentColor" fill-opacity=".45">06</text>
       <line x1="712" y1="315" x2="712" y2="500" stroke="currentColor" stroke-opacity=".2"></line>
     </svg>
   </div>
@@ -799,12 +816,62 @@
   </div>
 </section>
 
-<!-- ================= 04 CHỨNG CHỈ & HỌC VẤN ================= -->
+<!-- ================= 04 THÀNH TỰU ================= -->
+<section id="achievements">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="mono">04 / <span lang="vi">Dấu ấn</span><span lang="en">Highlights</span></span>
+        <h2><span lang="vi">Thành tựu <em>nổi bật</em></span><span lang="en">Key <em>achievements</em></span></h2>
+      </div>
+    </div>
+    <div class="ach-grid">
+      <article class="card ach reveal">
+        <div class="ach-top"><span class="ach-no">01</span><span class="num">2 SITES · 2 PLANTS</span></div>
+        <h3><span lang="vi">Phòng server cho 2 nhà máy sản xuất</span><span lang="en">Server rooms for two manufacturing plants</span></h3>
+        <p lang="vi">Triển khai dự án xây dựng phòng server theo mô hình 2 site cho 2 nhà máy sản xuất tại Việt Nam: lập kế hoạch, lựa chọn thiết bị, thi công hạ tầng, kết nối liên site, cài đặt và duy trì vận hành.</p>
+        <p lang="en">Delivered a two-site server room project for 2 manufacturing plants in Vietnam, covering planning, equipment selection, infrastructure build-out, inter-site connectivity, installation and ongoing operations.</p>
+        <div class="chips"><span class="chip"><span lang="vi">Lập kế hoạch</span><span lang="en">Planning</span></span><span class="chip"><span lang="vi">Hạ tầng</span><span lang="en">Infrastructure</span></span><span class="chip"><span lang="vi">Kết nối liên site</span><span lang="en">Site-to-site</span></span><span class="chip"><span lang="vi">Vận hành</span><span lang="en">Operations</span></span></div>
+      </article>
+      <article class="card ach reveal">
+        <div class="ach-top"><span class="ach-no">02</span><span class="num">ISO/IEC 27001</span></div>
+        <h3><span lang="vi">Áp dụng ISO/IEC 27001 vào vận hành</span><span lang="en">Embedding ISO/IEC 27001 into operations</span></h3>
+        <p lang="vi">Đồng xây dựng bộ chính sách an toàn thông tin và đưa các yêu cầu của ISO/IEC 27001 vào quy trình vận hành IT hằng ngày.</p>
+        <p lang="en">Co-developed information security policies and built ISO/IEC 27001 requirements into day-to-day IT operating procedures.</p>
+        <div class="chips"><span class="chip"><span lang="vi">Chính sách ATTT</span><span lang="en">Security policy</span></span><span class="chip">ISMS</span><span class="chip"><span lang="vi">Tuân thủ</span><span lang="en">Compliance</span></span></div>
+      </article>
+      <article class="card ach reveal">
+        <div class="ach-top"><span class="ach-no">03</span><span class="num">OPEN-SOURCE</span></div>
+        <h3><span lang="vi">Quản trị tập trung bằng mã nguồn mở</span><span lang="en">Centralized management with open-source tools</span></h3>
+        <p lang="vi">Xây dựng mô hình quản trị tập trung cho hạ tầng IT bằng công cụ mã nguồn mở:</p>
+        <p lang="en">Built a centralized IT management model using open-source tools:</p>
+        <ul lang="vi">
+          <li>Quản lý tập trung và giám sát phần cứng, thiết bị qua dashboard <b>Zabbix</b></li>
+          <li>Quản lý tài sản IT trên <b>Snipe-IT</b></li>
+        </ul>
+        <ul lang="en">
+          <li>Centralized management and hardware/device monitoring via <b>Zabbix</b> dashboards</li>
+          <li>IT asset management on <b>Snipe-IT</b></li>
+        </ul>
+        <div class="chips"><span class="chip">Zabbix</span><span class="chip">Snipe-IT</span><span class="chip"><span lang="vi">Giám sát thiết bị</span><span lang="en">Device monitoring</span></span><span class="chip"><span lang="vi">Quản lý tài sản</span><span lang="en">Asset management</span></span></div>
+      </article>
+      <article class="card ach reveal">
+        <div class="ach-top"><span class="ach-no">04</span><span class="num">CAMDASH</span></div>
+        <h3><span lang="vi">CamDash: giám sát camera an ninh giao thông</span><span lang="en">CamDash: traffic security camera monitoring</span></h3>
+        <p lang="vi">Xây dựng CamDash, bảng giám sát (dashboard) theo dõi tình trạng hệ thống camera an ninh giao thông cấp phường, xã.</p>
+        <p lang="en">Built CamDash, a monitoring dashboard that tracks the status of ward and commune-level traffic security camera systems.</p>
+        <div class="chips"><span class="chip">Dashboard</span><span class="chip"><span lang="vi">Camera giao thông</span><span lang="en">Traffic cameras</span></span><span class="chip"><span lang="vi">Phường / xã</span><span lang="en">Ward / commune</span></span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 CHỨNG CHỈ & HỌC VẤN ================= -->
 <section id="certs">
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
-        <span class="mono">04 / <span lang="vi">Nền tảng</span><span lang="en">Foundation</span></span>
+        <span class="mono">05 / <span lang="vi">Nền tảng</span><span lang="en">Foundation</span></span>
         <h2><span lang="vi">Chứng chỉ &amp; <em>học vấn</em></span><span lang="en">Certificates &amp; <em>education</em></span></h2>
       </div>
     </div>
@@ -844,24 +911,24 @@
       <div class="card reveal">
         <span class="date">2017 — 2021</span>
         <h3><span lang="vi">Công nghệ Kỹ thuật Điện – Điện tử</span><span lang="en">Electrical – Electronic Engineering Technology</span></h3>
-        <p lang="vi">Trường Đại học Sư phạm Kỹ thuật TP.HCM </p>
-        <p lang="en">Ho Chi Minh City University of Technology and Education </p>
+        <p lang="vi">Trường Đại học Sư phạm Kỹ thuật TP.HCM · Tốt nghiệp loại Khá</p>
+        <p lang="en">Ho Chi Minh City University of Technology and Education · Graduated with "Good" classification</p>
       </div>
       <div class="card reveal">
         <span class="date">2014 — 2016</span>
         <h3><span lang="vi">Công nghệ Kỹ thuật Điện tử</span><span lang="en">Electronic Engineering Technology</span></h3>
-        <p lang="vi">Trung cấp Thực hành Sư phạm Kỹ thuật </p>
-        <p lang="en">Technical Pedagogical Practice College </p>
+        <p lang="vi">Trung cấp Thực hành Sư phạm Kỹ thuật · Tốt nghiệp loại Khá</p>
+        <p lang="en">Technical Pedagogical Practice College · Graduated with "Good" classification</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= 05 KẾT NỐI ================= -->
+<!-- ================= 06 KẾT NỐI ================= -->
 <section id="contact">
   <div class="wrap">
     <div class="card contact reveal">
-      <span class="mono" style="color:var(--gold);font-size:.78rem">05 / <span lang="vi">Kết nối</span><span lang="en">Contact</span></span>
+      <span class="mono" style="color:var(--gold);font-size:.78rem">06 / <span lang="vi">Kết nối</span><span lang="en">Contact</span></span>
       <h2><span lang="vi">Cùng <em>làm việc</em><br>với nhau</span><span lang="en">Let's work<br><em>together</em></span></h2>
       <p lang="vi">Bạn đang tìm kiếm một Kỹ sư Hệ thống &amp; Mạng đáng tin cậy để vận hành và nâng cấp hạ tầng doanh nghiệp? Tôi sẵn sàng trao đổi chi tiết. Thông tin người tham chiếu sẽ được cung cấp khi có yêu cầu.</p>
       <p lang="en">Looking for a reliable System &amp; Network Engineer to operate and scale your enterprise infrastructure? Let's connect. References are available upon request.</p>
